@@ -6,9 +6,9 @@ function Card(props)
 {
     return (
         <div className='card'>
-            <img src={props.persone.photo} />
+            <img src={props.persone.photo} alt={props.person.name} />
             <div className="name">{props.persone.name} {props.persone.surname}{props.persone.age}</div>
-            <img class="pol" src={props.persone.pol == "male" ? male : female} />
+            <img class="pol" src={props.persone.pol === "male" ? male : female} alt="Иконка пола" />
         </div>
     )
 }
