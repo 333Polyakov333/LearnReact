@@ -10,14 +10,10 @@ function Main(props)
             {/*<p>React - это фреймворк для создания SPA.</p>*/}
 
             {
-                //console.log(props.db)
-                Object.keys(props.db).map
-                    (
-                        element =>
-                        {
-                            return <Card key={ element } persone = {props.db[element]} />
-                        }
-                    )
+
+                props.db && props.db.map((person, index) => (
+                    <Card key={index} person={person} />
+                ))
             }
         </main>
     )
