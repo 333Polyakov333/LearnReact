@@ -1,0 +1,73 @@
+name: Deploy All React Apps to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ===== СБОРКА ПРОЕКТА 1 =====
+      - name: Install dependencies for react_1
+        run: npm install
+        working-directory: ./react_1
+
+      - name: Build react_1
+        run: npm run build
+        working-directory: ./react_1
+
+      # Копируем собранный проект 1 в общую папку публикации
+      - name: Copy react_1 build
+        run: |
+          mkdir -p ./dist/react_1
+          cp -r ./react_1/build/* ./dist/react_1/
+
+      # ===== СБОРКА ПРОЕКТА 2 =====
+      - name: Install dependencies for react1_1
+        run: npm install
+        working-directory: ./react1_1
+
+      - name: Build react1_1
+        run: npm run build
+        working-directory: ./react1_1
+
+      # Копируем собранный проект 2 в общую папку публикации
+      - name: Copy react1_1 build
+        run: |
+          mkdir -p ./dist/react1_1
+          cp -r ./react1_1/build/* ./dist/react1_1/
+
+      # ===== ПУБЛИКАЦИЯ =====
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist' # Указываем общую папку, куда мы всё сложили
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

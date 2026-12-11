@@ -1,6 +1,7 @@
 {
   "name": "react_1",
   "version": "0.1.0",
+  "homepage": "https://333Polyakov333.github.io/LearnReact/react_1",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
