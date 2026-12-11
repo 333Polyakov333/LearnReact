@@ -1,0 +1,15 @@
+﻿nav ul
+{
+    list-style:none;
+    display:flex;
+    justify-content:space-around;
+    background-color:#e48c4d;
+    color:white;
+    margin:0;
+    padding:16px;
+}
+nav a {
+    color: #534de4;
+    text-decoration:none;
+    font-size:20px;
+}

@@ -1,0 +1,8 @@
+﻿main {
+    min-height: 71vh;
+    /* min-height:calc(100vh-10vh-10vh);*/
+    background-color: #145f3e;
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+}
