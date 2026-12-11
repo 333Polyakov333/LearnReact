@@ -1,0 +1,11 @@
+node_modules/
+
+# Служебные файлы Visual Studio
+.vs/
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log

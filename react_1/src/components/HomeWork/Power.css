@@ -1,0 +1,32 @@
+﻿.power-box {
+    border: 2px solid #ff6a00;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #2d2d2d;
+    color: white;
+}
+
+    .power-box h3 {
+        margin-top: 0;
+        color: #98c379;
+    }
+
+    .power-box input {
+        padding: 5px;
+        margin: 0 5px;
+    }
+
+    .power-box button {
+        padding: 6px 12px;
+        background-color: #98c379;
+        border: none;
+        border-radius: 3px;
+       font-weight: bold;
+    }
+
+    .power-box p {
+        color: #61dafb;
+        font-weight: bold;
+        margin-top: 10px;
+    }

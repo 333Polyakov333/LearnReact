@@ -1,0 +1,32 @@
+﻿.fibonacci-box {
+    border: 2px solid #6cc4e0;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #2d2d2d;
+    color: white;
+}
+
+    .fibonacci-box h3 {
+        margin-top: 0;
+        color: #e06c75;
+    }
+
+    .fibonacci-box input {
+        padding: 5px;
+        margin-right: 10px;
+    }
+
+    .fibonacci-box button {
+        padding: 6px 12px;
+        background-color: #a26ce0;
+        border: none;
+        border-radius: 3px;
+        font-weight: bold;
+    }
+
+    .fibonacci-box p {
+        color: #e5c07b;
+        font-weight: bold;
+        margin-top: 10px;
+    }
