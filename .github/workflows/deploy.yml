@@ -51,6 +51,9 @@ jobs:
         run: |
           mkdir -p ./dist/react1_1
           cp -r ./react1_1/build/* ./dist/react1_1/
+     
+      - name: Copy root index.html
+        run: cp index.html ./dist/index.html
 
       # ===== ПУБЛИКАЦИЯ =====
       - name: Setup Pages
