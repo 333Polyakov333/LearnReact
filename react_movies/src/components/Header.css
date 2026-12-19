@@ -1,0 +1,17 @@
+﻿header
+{
+    background-color:#636363;
+    color:#ffffff;
+
+    display:flex;
+    justify-content:space-between;
+    align-items: center;
+
+    padding:24px;
+}
+
+.logo
+{
+    font-size: 24px;
+    font-weight:500;
+}

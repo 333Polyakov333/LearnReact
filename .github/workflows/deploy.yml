@@ -55,6 +55,20 @@ jobs:
       - name: Copy root index.html
         run: cp index.html ./dist/index.html
 
+              # ===== СБОРКА ПРОЕКТА 3 (react_movies) =====
+      - name: Install dependencies for react_movies
+        run: npm install
+        working-directory: ./react_movies
+
+      - name: Build react_movies
+        run: npm run build
+        working-directory: ./react_movies
+
+      - name: Copy react_movies build
+        run: |
+          mkdir -p ./dist/react_movies
+          cp -r ./react_movies/build/* ./dist/react_movies/
+
       # ===== ПУБЛИКАЦИЯ =====
       - name: Setup Pages
         uses: actions/configure-pages@v4
