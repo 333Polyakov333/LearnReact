@@ -21,7 +21,7 @@ class Main extends React.Component
           return (
               <main>
                   {
-                      this.state.movies.length == 0
+                      this.state.movies.length === 0
                           ? 
                           <Preloader />
                           :
