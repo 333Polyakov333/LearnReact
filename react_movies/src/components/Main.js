@@ -9,26 +9,28 @@ class Main extends React.Component
 {
     state =
         {
-            movies: []
+            movies: [],
+            totalItems: 0
         }
     componentDidMount()
     {
         fetch(`https://www.omdbapi.com/?apikey=5a6c252c&s=Terminator`)
             .then(response => response.json())
-            .then(data => this.setState({ movies: data.Search }));
+            .then(data => this.setState({ movies: data.Search, totalItems: data.totalResults }));
     }
-    searchMovie = (str) =>
+    searchMovie = (str, type = 'all', page) =>
     {
-        fetch(`https://www.omdbapi.com/?apikey=5a6c252c&s=${str}`)
+        fetch(`https://www.omdbapi.com/?apikey=5a6c252c&s=${str}${type !== 'all' ? `&type=${type}` : ''}${`&page=${page}`}`)
             .then(response => response.json())
-            .then(data => this.setState({ movies: data.Search }));
+            .then(data => this.setState({ movies: data.Search, totalItems: data.totalResults }));
     }
     render()
     {
           return (
               <main>
-                  <Search searchMovie={this.searchMovie } />
+                  <Search searchMovie={this.searchMovie} totalItems={ this.state.totalItems } />
                   {
+                      this.state.movies == null ? <h2>Ничего не найдено </h2> : 
                       this.state.movies.length === 0
                           ? 
                           <Preloader />
